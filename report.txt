@@ -1,0 +1,83 @@
+# Report
+
+1. Usability
+Selenium: Selenium was pretty easy to use once I got the hang of it. You inspect
+the page in Chrome dev tools, grab an id or class name, and then you can
+interact with it directly through the API. Things like filling in a form,
+clicking buttons, or reading text from the page all felt pretty natural once
+I wrote a couple of tests. It also felt very predictable, since you are
+basically just telling the browser what to do.
+
+Oculix: Oculix was a lot harder to use, documentation was low, tests felt like 
+they sometimes weren't responsive. Even though it seemed easier to setup tests 
+as it basically finds text on the screen without the need for looking through 
+html elements. 
+
+2. Ease of getting started
+Selenium: Very easy to get started. Most of the setup time was just learning the API.
+
+Oculix: A lot more friction. I had to make sure the screen resolution matched,
+the test window was on top, and that nothing else was using the mouse and
+keyboard during a run. I also had to figure out why Chrome sometimes opened
+behind the IDE, which caused OCR to read the wrong window. Just getting a
+hello-world running took noticeably longer than Selenium did.
+
+3. Documentation
+Selenium: Tons of documentation. The official docs are good, and on top of that
+there is years of Stack Overflow answers, blog posts, and tutorials. Pretty
+much any issue I ran into had a clear answer online.
+
+Oculix: Pretty sparse compared to Selenium. It is a fork of SikuliX so some of
+the older SikuliX documentation still applies. Way less community help available 
+because it is just not as widely used.
+
+4. Features offered
+Selenium: Has a lot of features built specifically for web testing. You can wait
+on elements to appear, run JavaScript inside the page, read the page title,
+find elements by id, class, css selector, or xpath, and run headless if you
+want. Pretty much everything you would want for testing a website is in
+there.
+
+Oculix: More general purpose. It is not really a web testing tool, it is a
+"automate anything on the screen" tool. The upside is you could use it to
+test a desktop application, a kiosk, or even a remote desktop session,
+basically anywhere Selenium cannot reach. 
+
+5. Speed
+Selenium is way faster. Every action is basically a DOM call so it returns
+almost immediately, and you can use real waits that fire as soon as the
+element appears. My Selenium suite finishes in well under a minute.
+
+Oculix is much slower. Every interaction has to OCR the screen or do an image
+match, and you also have to add sleeps to give the page time to paint
+between steps. The same five tests in Oculix took noticeably longer to run
+than Selenium did. If you were running hundreds of tests this difference
+would add up fast.
+
+6. Limitations
+Selenium: Since Selenium drives the actual DOM, it depends on the structure of
+the HTML. If a website changes the id of a button, or restructures its page,
+the tests can break even though the page looks the same to a user. I also
+ran into bot detection issues, where Google would throw up a CAPTCHA the
+moment Selenium tried to load a search page. That was annoying to work
+around.
+
+Oculix: Resolution dependent. Any image snippets I capture only work at the
+resolution they were taken on, so moving to a different display means
+recapturing. Oculix also takes over the real mouse and keyboard while
+running, so you cannot use the computer at all during a test. Anything that
+covers the screen (a notification, a popup, the lock screen) will mess up
+OCR. And since it is still using Chrome, the same CAPTCHA and bot detection
+problem applies.
+
+7. Overall opinion
+Oculix is much slower than Selenium but is more dynamic and versatile, because
+it can test things Selenium cannot reach. Selenium is faster and easier to
+use, but is tied to the HTML structure of the page, so if the page changes
+your tests break. For most web testing Selenium is going to be the better
+choice because it is faster, better documented, and more reliable. Oculix
+makes more sense when you are testing something that does not expose a DOM,
+like a legacy desktop application or a remote system you can only see
+through pixels. Both tools have the same problem with services like Google
+that try to detect bot activity and throw up a CAPTCHA, so neither one
+solves that on its own.
